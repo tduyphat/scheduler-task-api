@@ -1,0 +1,41 @@
+info:
+  name: Push External Task
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/schedules/push"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Template task",
+        "taskType": "TEMPLATE_FILL",
+        "payload": {
+          "template": "Hello {{name}}",
+          "data": {
+            "name": "Codex"
+          }
+        }
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.body && res.body.id) {
+          bru.setVar("scheduleId", res.body.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.id
+      operator: isString
+
+settings:
+  encodeUrl: true

@@ -1,0 +1,20 @@
+{
+  "name": "schedule-task-application",
+  "version": "1.0.0",
+  "description": "Schedule task application with Docker, OpenAPI docs, and scheduler support.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fastify/cors": "10.1.0",
+    "@fastify/swagger": "9.6.1",
+    "@fastify/swagger-ui": "5.2.3",
+    "cron-parser": "4.9.0",
+    "fastify": "5.3.3",
+    "nodemailer": "6.9.15",
+    "pg": "8.15.6"
+  }
+}

@@ -1,0 +1,9 @@
+opencollection: "1.0.0"
+info:
+  name: Schedule Task Application
+  summary: Bruno collection for the schedule task API
+request:
+  variables:
+    - name: baseUrl
+      value: http://localhost:3000
+bundled: false

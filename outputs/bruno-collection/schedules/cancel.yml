@@ -1,0 +1,17 @@
+info:
+  name: Cancel Schedule
+  type: http
+  seq: 14
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/schedules/{{scheduleId}}/cancel"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true

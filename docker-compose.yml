@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: schedule-task-db
+    environment:
+      POSTGRES_DB: schedule_app
+      POSTGRES_USER: schedule
+      POSTGRES_PASSWORD: schedule
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schedule -d schedule_app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: schedule-task-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgres://schedule:schedule@db:5432/schedule_app
+      DATA_DIR: /app/data
+      SCHEDULER_INTERVAL_MS: 3000
+      DEFAULT_MAX_ATTEMPTS: 3
+      DEFAULT_RETRY_DELAY_SECONDS: 10
+      MAIL_FROM: noreply@example.com
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

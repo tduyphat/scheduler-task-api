@@ -1,0 +1,39 @@
+info:
+  name: Create Schedule
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/schedules"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Read demo file",
+        "taskType": "READ_FILE",
+        "payload": {
+          "path": "demo.txt"
+        },
+        "scheduleAt": "2030-01-01T00:00:00.000Z"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.body && res.body.id) {
+          bru.setVar("scheduleId", res.body.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.id
+      operator: isString
+
+settings:
+  encodeUrl: true
